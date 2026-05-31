@@ -1,15 +1,39 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import { useColorScheme } from 'react-native';
+import "../../global.css";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { useEffect } from "react";
+import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+import { colors, useAppFonts } from "@/theme";
+
+void SplashScreen.preventAutoHideAsync();
+
+export default function RootLayout() {
+  const [fontsLoaded, fontError] = useAppFonts();
+
+  useEffect(() => {
+    if (fontsLoaded || fontError) {
+      void SplashScreen.hideAsync();
+    }
+  }, [fontError, fontsLoaded]);
+
+  if (!fontsLoaded && !fontError) {
+    return null;
+  }
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <Stack
+      screenOptions={{
+        contentStyle: { backgroundColor: colors.neutral.background },
+        headerShadowVisible: false,
+        headerStyle: { backgroundColor: colors.neutral.background },
+        headerTintColor: colors.neutral.textPrimary,
+        headerTitleStyle: {
+          color: colors.neutral.textPrimary,
+          fontFamily: "Poppins",
+          fontWeight: "700",
+        },
+      }}
+    />
   );
 }

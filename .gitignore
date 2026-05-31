@@ -33,6 +33,11 @@ yarn-error.*
 # local env files
 .env*.local
 
+# local agent/project prompt files
+.claude/
+AGENTS.md
+prompt_material/
+
 # typescript
 *.tsbuildinfo
 
